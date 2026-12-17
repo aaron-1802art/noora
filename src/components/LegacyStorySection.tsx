@@ -25,9 +25,9 @@ export const LegacyStorySection: React.FC = () => {
             className="lg:col-span-6"
           >
             <div className="relative mx-auto max-w-lg rounded-2xl border border-gold/45 bg-ivory p-5 text-cocoa shadow-[0_30px_65px_-22px_rgba(7,24,16,0.65)] sm:p-9">
-              <div className="flex items-center justify-between border-b border-gold/30 pb-4 sm:pb-5">
+              <div className="flex items-center justify-between gap-2 border-b border-gold/30 pb-4 sm:pb-5">
                 <BrandLogo variant="burgundy" size="sm" />
-                <span className="text-[10px] font-semibold tracking-[0.2em] text-emerald uppercase">
+                <span className="shrink-0 text-[10px] font-semibold tracking-[0.2em] text-emerald uppercase">
                   AlUla • Mumbai
                 </span>
               </div>
@@ -102,10 +102,12 @@ export const LegacyStorySection: React.FC = () => {
                     displace={0.3}
                     backgroundOpacity={0.08}
                   >
-                    <div className="w-full p-2 text-left">
-                      <Icon className="h-4 w-4 text-[#EAD196]" aria-hidden="true" />
-                      <p className="mt-2.5 text-xs font-semibold text-ivory">{spec.title}</p>
-                      <p className="mt-1 text-[11px] text-ivory/80">{spec.copy}</p>
+                    <div className="flex w-full items-start gap-3 p-2.5 text-left sm:block sm:p-2">
+                      <Icon className="mt-0.5 h-4 w-4 shrink-0 text-[#EAD196] sm:mt-0" aria-hidden="true" />
+                      <div>
+                        <p className="text-xs font-semibold text-ivory sm:mt-2.5">{spec.title}</p>
+                        <p className="mt-1 text-[11px] leading-snug text-ivory/80">{spec.copy}</p>
+                      </div>
                     </div>
                   </GlassSurface>
                 );

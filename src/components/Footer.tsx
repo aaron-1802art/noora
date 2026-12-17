@@ -89,7 +89,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPincode }) => {
                   <button
                     type="button"
                     onClick={onOpenPincode}
-                    className="transition-colors hover:text-[#EAD196]"
+                    className="text-left transition-colors hover:text-[#EAD196]"
                   >
                     Pincode Serviceability
                   </button>

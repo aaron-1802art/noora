@@ -89,7 +89,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({ onAddToCart }) =
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveFilter(tab.id)}
-                className={`rounded-full border px-4 py-1.5 text-xs font-medium transition-all ${
+                className={`rounded-full border px-3.5 py-2 text-xs font-medium transition-all sm:px-4 sm:py-1.5 ${
                   active
                     ? 'border-emerald bg-emerald text-ivory'
                     : 'border-gold/55 bg-ivory-soft text-cocoa hover:border-emerald/60'
@@ -126,9 +126,9 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({ onAddToCart }) =
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     {product.badge && (
-                      <span className="absolute top-3 left-3 inline-flex items-center gap-1 rounded-full border border-gold/50 bg-cocoa/85 px-2.5 py-1 text-[10px] font-semibold tracking-[0.12em] text-gold-bright uppercase backdrop-blur-xs">
-                        <Sparkles className="h-2.5 w-2.5 text-gold" aria-hidden="true" />
-                        <span>{product.badge}</span>
+                      <span className="absolute top-3 left-3 inline-flex max-w-[calc(100%-5.5rem)] items-center gap-1 truncate rounded-full border border-gold/50 bg-cocoa/85 px-2.5 py-1 text-[10px] font-semibold tracking-[0.12em] text-gold-bright uppercase backdrop-blur-xs">
+                        <Sparkles className="h-2.5 w-2.5 shrink-0 text-gold" aria-hidden="true" />
+                        <span className="truncate">{product.badge}</span>
                       </span>
                     )}
                     <div className="absolute top-3 right-3 z-10">
@@ -149,7 +149,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({ onAddToCart }) =
                     </span>
                   </div>
 
-                  <div className="p-5">
+                  <div className="p-4 sm:p-5">
                     <div className="flex items-start justify-between gap-2">
                       <h3 className="font-[var(--font-display)] text-lg leading-snug font-medium text-cocoa">
                         {product.name}
@@ -205,11 +205,11 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({ onAddToCart }) =
                   </div>
                 </div>
 
-                <div className="px-5 pb-5">
+                <div className="px-4 pb-4 sm:px-5 sm:pb-5">
                   <button
                     type="button"
                     onClick={() => handleAdd(product)}
-                    className={`flex w-full items-center justify-center gap-2 rounded-full border py-2.5 text-xs font-semibold tracking-[0.14em] uppercase transition-all ${
+                    className={`flex w-full items-center justify-center gap-2 rounded-full border py-3 text-xs font-semibold tracking-[0.14em] uppercase transition-all sm:py-2.5 ${
                       isAdded
                         ? 'border-emerald bg-emerald text-ivory'
                         : 'border-cocoa/80 bg-cocoa text-ivory hover:border-emerald hover:bg-emerald'

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { MapPin, Menu, Search, ShoppingBag, X } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 
@@ -24,6 +24,15 @@ export const Header: React.FC<HeaderProps> = ({
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobileMenuOpen]);
+
   return (
     <header className="sticky top-0 z-40 border-b border-ivory/10 bg-[#124730]/85 backdrop-blur-md transition-colors">
       <div className="mx-auto grid h-16 max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-2 px-3 sm:h-18 sm:gap-4 sm:px-6 lg:px-8">
@@ -32,8 +41,9 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-expanded={mobileMenuOpen}
             aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-ivory/10 text-ivory transition-colors hover:bg-ivory/20 hover:text-[#EAD196] sm:h-10 sm:w-10 lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-ivory/10 text-ivory transition-colors hover:bg-ivory/20 hover:text-[#EAD196] lg:hidden"
           >
             {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -62,14 +72,14 @@ export const Header: React.FC<HeaderProps> = ({
         </a>
 
         {/* Right Actions */}
-        <div className="flex items-center justify-end gap-1 sm:gap-3">
+        <div className="flex items-center justify-end gap-1.5 sm:gap-3">
           <button
             type="button"
             onClick={onOpenSearch}
             aria-label="Search collection"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-ivory/10 text-ivory/90 transition-all hover:bg-ivory/20 hover:text-[#EAD196] sm:h-10 sm:w-10"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-ivory/10 text-ivory/90 transition-all hover:bg-ivory/20 hover:text-[#EAD196]"
           >
-            <Search className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+            <Search className="h-4 w-4" />
           </button>
 
           <button
@@ -85,23 +95,14 @@ export const Header: React.FC<HeaderProps> = ({
 
           <button
             type="button"
-            onClick={onOpenPincode}
-            aria-label="Check delivery pincode"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-ivory/10 text-ivory/90 transition-all hover:bg-ivory/20 hover:text-[#EAD196] sm:hidden"
-          >
-            <MapPin className="h-3.5 w-3.5 text-[#EAD196]" />
-          </button>
-
-          <button
-            type="button"
             onClick={onOpenCart}
             aria-label={`Open shopping bag with ${cartCount} items`}
-            className="relative inline-flex items-center gap-1 rounded-full bg-ivory/15 px-2 py-1.5 text-xs font-medium tracking-[0.12em] text-ivory uppercase transition-all hover:bg-[#EAD196] hover:text-cocoa sm:gap-2 sm:px-3.5 sm:py-2"
+            className="relative inline-flex h-10 items-center gap-1.5 rounded-full bg-ivory/15 px-3 text-xs font-medium tracking-[0.12em] text-ivory uppercase transition-all hover:bg-[#EAD196] hover:text-cocoa sm:gap-2 sm:px-3.5"
           >
-            <ShoppingBag className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
+            <ShoppingBag className="h-4 w-4" aria-hidden="true" />
             <span className="hidden md:inline">Bag</span>
             <span
-              className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#EAD196] px-1 text-[10px] font-semibold text-cocoa sm:h-5 sm:min-w-5 sm:px-1.5 sm:text-[11px]"
+              className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#EAD196] px-1.5 text-[11px] font-semibold text-cocoa"
               data-testid="cart-badge"
             >
               {cartCount}

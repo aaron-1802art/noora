@@ -391,7 +391,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                         type="button"
                         onClick={() => onRemoveItem(item.id)}
                         aria-label={`Remove ${item.name}`}
-                        className="text-cocoa/45 transition-colors hover:text-emerald"
+                        className="-mt-1 -mr-1.5 rounded-full p-1.5 text-cocoa/45 transition-colors hover:text-emerald"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
@@ -403,7 +403,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                           type="button"
                           onClick={() => onUpdateQty(item.id, -1)}
                           aria-label="Decrease quantity"
-                          className="px-2.5 py-1 text-cocoa hover:text-emerald"
+                          className="px-3 py-2 text-cocoa hover:text-emerald sm:px-2.5 sm:py-1"
                         >
                           <Minus className="h-3 w-3" />
                         </button>
@@ -414,7 +414,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                           type="button"
                           onClick={() => onUpdateQty(item.id, 1)}
                           aria-label="Increase quantity"
-                          className="px-2.5 py-1 text-cocoa hover:text-emerald"
+                          className="px-3 py-2 text-cocoa hover:text-emerald sm:px-2.5 sm:py-1"
                         >
                           <Plus className="h-3 w-3" />
                         </button>
@@ -473,7 +473,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   }}
                   placeholder="Enter code (e.g. LEGACY10)"
                   aria-label="Coupon code"
-                  className="min-w-0 flex-1 rounded-lg border border-gold/45 bg-ivory-soft px-2.5 py-1.5 text-xs font-medium tracking-wider text-cocoa uppercase placeholder:font-normal placeholder:tracking-normal placeholder:normal-case placeholder:text-cocoa/45 focus:border-emerald focus:outline-none"
+                  className="min-w-0 flex-1 rounded-lg border border-gold/45 bg-ivory-soft px-2.5 py-2 text-base font-medium tracking-wider text-cocoa uppercase placeholder:font-normal placeholder:tracking-normal placeholder:normal-case placeholder:text-cocoa/45 focus:border-emerald focus:outline-none sm:py-1.5 sm:text-xs"
                 />
                 <button
                   type="submit"

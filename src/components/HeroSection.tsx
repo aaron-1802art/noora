@@ -87,7 +87,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onAddTastingBox }) => 
       />
 
       {/* Symmetrical Minimal Centered Hero Stack */}
-      <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-between px-4 pt-5 pb-7 sm:px-10 sm:pt-8 sm:pb-10">
+      <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-between px-4 pt-3 pb-5 sm:px-10 sm:pt-8 sm:pb-10">
         {/* Top Editorial Header */}
         <AnimatedContent
           trigger="mount"
@@ -110,7 +110,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onAddTastingBox }) => 
             />
           </p>
 
-          <h1 className="font-[var(--font-display)] mt-3 max-w-4xl text-[1.85rem] leading-[1.1] font-medium tracking-[-0.015em] text-ivory drop-shadow-[0_6px_22px_rgba(7,24,16,0.45)] sm:mt-3.5 sm:text-5xl lg:text-[3.65rem]">
+          <h1 className="font-[var(--font-display)] mt-2 max-w-4xl text-[1.7rem] leading-[1.12] font-medium tracking-[-0.015em] text-ivory drop-shadow-[0_6px_22px_rgba(7,24,16,0.45)] sm:mt-3.5 sm:text-5xl lg:text-[3.65rem]">
             Handpicked Arabian Dates, Enrobed in{' '}
             <ShinyText
               text="Couverture"
@@ -128,13 +128,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onAddTastingBox }) => 
         </AnimatedContent>
 
         {/* Centerpiece Interactive FluidGlass Cutaway Date */}
-        <div className="my-2 flex flex-col items-center sm:my-4">
+        <div className="my-1.5 flex flex-col items-center sm:my-4">
           <div
             onPointerEnter={() => setHasInteracted(true)}
             onPointerDown={() => setHasInteracted(true)}
             role="img"
             aria-label="Interactive chocolate-enrobed Arabian date with liquid glass lens revealing pistachio and saffron filling"
-            className="animate-hero-levitate relative aspect-square w-[min(62vw,230px)] cursor-crosshair touch-pan-y select-none sm:w-[340px] lg:w-[375px]"
+            className="animate-hero-levitate relative aspect-square w-[min(58vw,225px)] cursor-crosshair touch-pan-y select-none sm:w-[340px] lg:w-[375px]"
           >
             {/* Subtle soft ambient glow behind centered date */}
             <div
@@ -187,7 +187,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onAddTastingBox }) => 
           delay={0.18}
           duration={0.85}
           stagger={0.08}
-          className="flex w-full max-w-3xl flex-col items-center gap-3.5"
+          className="flex w-full max-w-3xl flex-col items-center gap-2.5 sm:gap-3.5"
         >
           {/* Flavor Switcher Pills */}
           <div
@@ -230,7 +230,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onAddTastingBox }) => 
             blueOffset={16}
             className="max-w-2xl"
           >
-            <div className="flex flex-col items-center justify-center gap-2 px-2 py-1 text-center sm:flex-row sm:flex-wrap sm:gap-3 sm:px-4">
+            <div className="flex flex-col items-center justify-center gap-2 px-3 py-2 text-center sm:flex-row sm:flex-wrap sm:gap-3 sm:px-4 sm:py-1">
               <span className="text-[11px] leading-snug text-ivory/90 sm:text-xs">
                 {activeFlavor.tastingNotes}
               </span>
@@ -242,7 +242,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onAddTastingBox }) => 
                 <button
                   type="button"
                   onClick={handleQuickAddFlavor}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[10px] font-semibold tracking-[0.12em] uppercase transition-all sm:py-1 ${
+                  className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[10px] font-semibold tracking-[0.12em] uppercase transition-all sm:min-h-0 sm:py-1 ${
                     isAdded
                       ? 'bg-emerald text-ivory'
                       : 'bg-ivory text-cocoa hover:bg-[#EAD196]'

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { CheckCircle2, MapPin, Snowflake, X, XCircle } from 'lucide-react';
 import { checkPincodeServiceability } from '../data/catalog';
 import type { PincodeServiceability } from '../types/store';
@@ -28,6 +28,15 @@ export const PincodeModal: React.FC<PincodeModalProps> = ({
     currentPincode ? checkPincodeServiceability(currentPincode) : null
   );
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   const handleCheck = (pin: string) => {
@@ -45,17 +54,20 @@ export const PincodeModal: React.FC<PincodeModalProps> = ({
 
   return (
     <div
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
       className="fixed inset-0 z-50 flex items-center justify-center bg-cocoa/75 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-label="Check Cold-Chain Delivery Pincode"
     >
-      <div className="relative max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-2xl border border-gold/55 bg-ivory p-5 text-cocoa shadow-2xl sm:p-7">
+      <div className="relative max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-2xl border border-gold/55 bg-ivory p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-cocoa shadow-2xl sm:p-7">
         <button
           type="button"
           onClick={onClose}
           aria-label="Close pincode modal"
-          className="absolute top-4 right-4 inline-flex h-8 w-8 items-center justify-center rounded-full border border-cocoa/15 text-cocoa/70 hover:border-emerald hover:text-emerald"
+          className="absolute top-3.5 right-3.5 inline-flex h-10 w-10 items-center justify-center rounded-full border border-cocoa/15 text-cocoa/70 hover:border-emerald hover:text-emerald sm:top-4 sm:right-4 sm:h-8 sm:w-8"
         >
           <X className="h-4 w-4" />
         </button>
@@ -82,7 +94,7 @@ export const PincodeModal: React.FC<PincodeModalProps> = ({
               value={input}
               onChange={(e) => setInput(e.target.value.replace(/\D/g, '').slice(0, 6))}
               placeholder="Enter 6-digit PIN"
-              className="w-full rounded-full border border-gold/60 bg-ivory-soft py-2.5 pr-4 pl-10 text-sm font-medium text-cocoa placeholder:text-cocoa/45 focus:border-emerald focus:outline-none"
+              className="w-full rounded-full border border-gold/60 bg-ivory-soft py-2.5 pr-4 pl-10 text-base font-medium text-cocoa placeholder:text-cocoa/45 focus:border-emerald focus:outline-none sm:text-sm"
             />
           </div>
           <button
