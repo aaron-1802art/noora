@@ -20,6 +20,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
     font-family: var(--font-sans);
     background-color: #124730;
     color: var(--color-ivory);

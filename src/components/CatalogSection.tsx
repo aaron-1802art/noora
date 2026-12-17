@@ -54,7 +54,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({ onAddToCart }) =
   return (
     <section
       id="catalog"
-      className="relative z-10 border-t border-b border-gold/45 bg-ivory py-14 text-cocoa sm:py-16"
+      className="relative z-10 border-t border-b border-gold/45 bg-ivory py-10 text-cocoa sm:py-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Compact Header */}
@@ -63,13 +63,13 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({ onAddToCart }) =
           blur={3}
           duration={0.8}
           threshold={0.1}
-          className="flex flex-col justify-between gap-4 border-b border-gold/35 pb-6 lg:flex-row lg:items-end"
+          className="flex flex-col justify-between gap-3 border-b border-gold/35 pb-5 sm:gap-4 sm:pb-6 lg:flex-row lg:items-end"
         >
           <div>
-            <p className="text-[11px] font-semibold tracking-[0.24em] text-emerald uppercase">
+            <p className="text-[11px] font-semibold tracking-[0.22em] text-emerald uppercase">
               Single Signature Format • {BOX_WEIGHT_LABEL}
             </p>
-            <h2 className="font-[var(--font-display)] mt-2 text-3xl font-medium text-cocoa sm:text-4xl">
+            <h2 className="font-[var(--font-display)] mt-2 text-2xl font-medium text-cocoa sm:text-4xl">
               Curated 250g Gift Boxes
             </h2>
           </div>
@@ -81,7 +81,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({ onAddToCart }) =
         </AnimatedContent>
 
         {/* Finish Filter Pills */}
-        <div className="mt-7 flex flex-wrap items-center gap-2">
+        <div className="mt-5 flex flex-wrap items-center gap-2 sm:mt-7">
           {FINISH_TABS.map((tab) => {
             const active = activeFilter === tab.id;
             return (
@@ -109,7 +109,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({ onAddToCart }) =
           duration={0.75}
           stagger={0.07}
           threshold={0.05}
-          className="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
+          className="mt-5 grid gap-5 sm:mt-7 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4"
         >
           {visibleProducts.map((product) => {
             const isAdded = recentlyAddedId === product.id;

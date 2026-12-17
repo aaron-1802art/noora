@@ -6,7 +6,7 @@ import AnimatedContent from './AnimatedContent';
 
 export const LegacyStorySection: React.FC = () => {
   return (
-    <section id="legacy-story" className="relative z-10 overflow-hidden py-14 text-ivory sm:py-16">
+    <section id="legacy-story" className="relative z-10 overflow-hidden py-10 text-ivory sm:py-16">
       {/* Subtle dark emerald edge vignette over the live Silk canvas */}
       <div
         aria-hidden="true"
@@ -14,35 +14,35 @@ export const LegacyStorySection: React.FC = () => {
       />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-12">
+        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Left: Tactile Warm Ivory Keepsake Postcard */}
           <AnimatedContent
             direction="horizontal"
             reverse={true}
-            distance={48}
-            duration={0.9}
+            distance={24}
+            duration={0.85}
             threshold={0.12}
             className="lg:col-span-6"
           >
-            <div className="relative mx-auto max-w-lg rounded-2xl border border-gold/45 bg-ivory p-7 text-cocoa shadow-[0_30px_65px_-22px_rgba(7,24,16,0.65)] sm:p-10">
-              <div className="flex items-center justify-between border-b border-gold/30 pb-5">
+            <div className="relative mx-auto max-w-lg rounded-2xl border border-gold/45 bg-ivory p-5 text-cocoa shadow-[0_30px_65px_-22px_rgba(7,24,16,0.65)] sm:p-9">
+              <div className="flex items-center justify-between border-b border-gold/30 pb-4 sm:pb-5">
                 <BrandLogo variant="burgundy" size="sm" />
                 <span className="text-[10px] font-semibold tracking-[0.2em] text-emerald uppercase">
                   AlUla • Mumbai
                 </span>
               </div>
 
-              <p className="font-[var(--font-display)] mt-6 text-2xl leading-snug italic text-emerald sm:text-[1.7rem]">
+              <p className="font-[var(--font-display)] mt-5 text-xl leading-snug italic text-emerald sm:mt-6 sm:text-[1.7rem]">
                 &ldquo;From Noora&apos;s, with Legacy&rdquo;
               </p>
 
-              <p className="mt-4 text-sm leading-relaxed text-cocoa/85">
-                Every tasting drawer leaves our Kala Ghoda atelier accompanied by this heavy
+              <p className="mt-3 text-sm leading-relaxed text-cocoa/85 sm:mt-4">
+                Every 250g tasting box leaves our Kala Ghoda atelier accompanied by this heavy
                 cotton keepsake postcard—honoring the sandstone canyons of AlUla where our
                 Medjool harvest begins, and the quiet warmth of gifting in India.
               </p>
 
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-gold/30 pt-4 text-xs text-cocoa/75">
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-gold/30 pt-4 text-xs text-cocoa/75 sm:mt-6">
                 <span>100% Pure Cocoa Butter</span>
                 <span className="font-semibold text-emerald">Included in Every Box</span>
               </div>
@@ -52,9 +52,9 @@ export const LegacyStorySection: React.FC = () => {
           {/* Right: Editorial Heritage Narrative */}
           <AnimatedContent
             direction="horizontal"
-            distance={48}
+            distance={24}
             delay={0.08}
-            duration={0.9}
+            duration={0.85}
             threshold={0.12}
             className="lg:col-span-6"
           >
@@ -63,17 +63,17 @@ export const LegacyStorySection: React.FC = () => {
               <span>The AlUla Heritage Story</span>
             </div>
 
-            <h2 className="font-[var(--font-display)] mt-5 text-3xl leading-tight font-medium text-ivory sm:text-4xl lg:text-[2.65rem]">
+            <h2 className="font-[var(--font-display)] mt-4 text-2xl leading-tight font-medium text-ivory sm:mt-5 sm:text-4xl lg:text-[2.65rem]">
               Sun-Cured in Oasis Groves, Tempered by Hand in India
             </h2>
 
-            <p className="mt-5 text-base leading-relaxed text-ivory/85">
+            <p className="mt-4 text-sm leading-relaxed text-ivory/85 sm:mt-5 sm:text-base">
               We source single-harvest Medjool and Khudri dates from heritage Saudi oasis farms,
               hand-pit each fruit, stuff it with stone-ground Iranian pistachio praline, Kashmiri
               saffron, or roasted Piedmont hazelnut, and enrobe it in small-batch Belgian couverture.
             </p>
 
-            <div className="mt-8 grid gap-4 sm:grid-cols-3">
+            <div className="mt-6 grid gap-3 sm:mt-8 sm:grid-cols-3 sm:gap-4">
               {[
                 {
                   icon: Snowflake,

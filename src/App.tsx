@@ -5,7 +5,6 @@ import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { CatalogSection } from './components/CatalogSection';
 import { LegacyStorySection } from './components/LegacyStorySection';
-import { CustomBoxBuilderSection } from './components/CustomBoxBuilderSection';
 import { Footer } from './components/Footer';
 import { CartDrawer } from './components/CartDrawer';
 import { PincodeModal } from './components/PincodeModal';
@@ -57,11 +56,6 @@ export function App() {
       image: product.image,
       finish: product.finish,
     });
-  };
-
-  const handleAddCustomBox = (customItem: CartItem) => {
-    setCartItems((prev) => [...prev, customItem]);
-    setIsCartOpen(true);
   };
 
   const handleUpdateQty = (id: string, delta: number) => {
@@ -120,12 +114,9 @@ export function App() {
 
           {/* 3. Botanical Emerald Silk Band: "From Noora's, with Legacy" AlUla Postcard Story */}
           <LegacyStorySection />
-
-          {/* 4. Warm Ivory Editorial Band: Interactive 250g Custom Box Builder */}
-          <CustomBoxBuilderSection onAddCustomBox={handleAddCustomBox} />
         </main>
 
-        {/* 5. Botanical Emerald Silk Band: Minimal Luxury Footer */}
+        {/* 4. Botanical Emerald Silk Band: Minimal Luxury Footer */}
         <Footer onOpenPincode={() => setIsPincodeOpen(true)} />
       </div>
 

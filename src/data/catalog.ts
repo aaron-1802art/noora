@@ -3,7 +3,6 @@ import type { PincodeServiceability, ProductItem } from '../types/store';
 export const FREE_COLD_CHAIN_THRESHOLD_INR = 799;
 export const PROMO_CODE = 'LEGACY10';
 export const BOX_WEIGHT_LABEL = '250g Box';
-export const CUSTOM_BOX_PRICE_INR = 799;
 
 export const PRODUCTS: ProductItem[] = [
   {
@@ -53,15 +52,6 @@ export const PRODUCTS: ProductItem[] = [
     flavors: ['24K Gold Leaf Pistachio', 'Saffron Rose Praline', '72% Single-Origin Dark'],
     badge: 'Free Cold-Chain Shipping',
   },
-];
-
-export const CURATED_FLAVORS = [
-  'Iranian Pistachio Praline & Kashmiri Saffron',
-  'Piedmont Hazelnut Gianduja Crunch',
-  'Candied Seville Orange & 70% Single-Origin Dark',
-  'Damask Rosewater & Roasted Marzipan Almond',
-  'Malabar Cardamom & 55% Velvet Couverture',
-  'Caramelised Pecan & Salted Blonde Chocolate',
 ];
 
 const PINCODE_PREFIX_MAP: Record<string, { city: string; state: string; etaDays: string; coldChainType: string }> = {

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, Check, Gift, Plus, Sparkles } from 'lucide-react';
+import { ArrowRight, Check, Plus, Sparkles } from 'lucide-react';
 import { formatInr } from '../data/catalog';
 import type { CartItem } from '../types/store';
 import FluidGlass from './FluidGlass';
@@ -134,7 +134,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onAddTastingBox }) => 
             onPointerDown={() => setHasInteracted(true)}
             role="img"
             aria-label="Interactive chocolate-enrobed Arabian date with liquid glass lens revealing pistachio and saffron filling"
-            className="animate-hero-levitate relative aspect-square w-[min(70vw,255px)] cursor-crosshair touch-pan-y select-none sm:w-[340px] lg:w-[375px]"
+            className="animate-hero-levitate relative aspect-square w-[min(62vw,230px)] cursor-crosshair touch-pan-y select-none sm:w-[340px] lg:w-[375px]"
           >
             {/* Subtle soft ambient glow behind centered date */}
             <div
@@ -264,8 +264,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onAddTastingBox }) => 
             </div>
           </GlassSurface>
 
-          {/* Primary & Soft Specular Glass CTAs */}
-          <div className="flex w-full flex-col items-stretch justify-center gap-3 pt-1 sm:w-auto sm:flex-row sm:items-center sm:gap-3.5">
+          {/* Primary Specular Glass CTA */}
+          <div className="flex w-full justify-center pt-1 sm:w-auto">
             <SpecularButton
               size="md"
               radius={999}
@@ -282,7 +282,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onAddTastingBox }) => 
               glow={0.55}
               followMouse
               proximity={220}
-              className="w-full sm:w-auto"
+              className="w-full max-w-xs sm:w-auto sm:max-w-none"
               onClick={() =>
                 document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' })
               }
@@ -295,38 +295,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onAddTastingBox }) => 
             >
               <span>Explore the Collection</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </SpecularButton>
-
-            <SpecularButton
-              size="md"
-              radius={999}
-              tint="#0B2A1C"
-              tintOpacity={0.52}
-              blur={10}
-              textColor="#F5EBDD"
-              lineColor="#EAD196"
-              baseColor="#1C5C3E"
-              intensity={0.9}
-              idleIntensity={0.25}
-              shineSize={10}
-              shineFade={34}
-              thickness={1.1}
-              glow={0.5}
-              followMouse
-              proximity={220}
-              className="w-full sm:w-auto"
-              onClick={() =>
-                document.getElementById('custom-builder')?.scrollIntoView({ behavior: 'smooth' })
-              }
-              style={{
-                fontSize: '0.75rem',
-                fontWeight: 600,
-                letterSpacing: '0.16em',
-                textTransform: 'uppercase',
-              }}
-            >
-              <Gift className="h-4 w-4 text-[#EAD196]" aria-hidden="true" />
-              <span>Build Your Gift Box</span>
             </SpecularButton>
           </div>
         </AnimatedContent>

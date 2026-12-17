@@ -305,10 +305,10 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
       {/* Main Warm Ivory Tasting Bag Panel */}
       <aside
         ref={panelRef}
-        className="fixed inset-y-0 right-0 z-20 flex h-[100dvh] w-full max-w-md flex-col border-l border-gold/40 bg-ivory text-cocoa shadow-2xl"
+        className="fixed inset-y-0 right-0 z-20 flex h-[100dvh] w-full max-w-md flex-col overflow-y-auto border-l border-gold/40 bg-ivory text-cocoa shadow-2xl"
       >
         {/* Header */}
-        <div className="bag-stagger-reveal flex items-center justify-between border-b border-gold/30 px-4 py-4 sm:px-6 sm:py-5">
+        <div className="bag-stagger-reveal shrink-0 flex items-center justify-between border-b border-gold/30 px-4 py-3.5 sm:px-6 sm:py-5">
           <div className="flex items-center gap-2.5">
             <ShoppingBag className="h-5 w-5 text-emerald" aria-hidden="true" />
             <h2 className="font-[var(--font-display)] text-xl font-medium">Your Tasting Bag</h2>
@@ -326,7 +326,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
         </div>
 
         {/* Cold-chain delivery progress */}
-        <div className="bag-stagger-reveal border-b border-gold/25 bg-ivory-soft px-4 py-3 sm:px-6 sm:py-3.5">
+        <div className="bag-stagger-reveal shrink-0 border-b border-gold/25 bg-ivory-soft px-4 py-2.5 sm:px-6 sm:py-3.5">
           <div className="flex items-center gap-2 text-xs font-medium text-cocoa">
             <Snowflake className="h-4 w-4 shrink-0 text-emerald" aria-hidden="true" />
             {remainingForFreeShipping === 0 ? (
@@ -359,8 +359,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 Your tasting bag is empty
               </p>
               <p className="mt-1.5 max-w-xs text-xs leading-relaxed text-cocoa/70">
-                Explore our curated 250g boxes or craft a custom emerald, burgundy &amp; ivory gift
-                box.
+                Explore our handcrafted 250g Arabian date gift boxes and signature finishes.
               </p>
             </div>
           ) : (
@@ -434,7 +433,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
         {/* Footer Summary & Coupons */}
         {items.length > 0 && (
-          <div className="bag-stagger-reveal border-t border-gold/30 bg-ivory-soft px-4 py-3.5 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-6 sm:py-4">
+          <div className="bag-stagger-reveal shrink-0 border-t border-gold/30 bg-ivory-soft px-4 py-3.5 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-6 sm:py-4">
             {/* Coupons Section */}
             <div className="mb-3.5 rounded-xl border border-gold/35 bg-ivory p-3">
               <div className="flex items-center justify-between gap-2">
@@ -489,7 +488,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               )}
 
               {/* Quick-tap available coupons */}
-              <div className="mt-2.5 flex flex-wrap gap-1.5">
+              <div className="mt-2.5 flex items-center gap-1.5 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible sm:pb-0">
                 {AVAILABLE_COUPONS.map((coupon) => {
                   const isApplied = appliedCode === coupon.code && discountInr > 0;
                   const unlocked = subtotal >= coupon.minSubtotal;
@@ -501,7 +500,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                         isApplied ? removeCoupon() : applyCouponCode(coupon.code)
                       }
                       title={coupon.description}
-                      className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-semibold transition-all ${
+                      className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-semibold transition-all ${
                         isApplied
                           ? 'border-emerald bg-emerald text-ivory'
                           : unlocked

@@ -16,13 +16,13 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPincode }) => {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(7,24,16,0.22)_0%,rgba(7,24,16,0.58)_100%)]"
       />
 
-      <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
+      <div className="relative mx-auto max-w-7xl px-4 py-9 sm:px-6 lg:px-8 lg:py-12">
         <AnimatedContent
-          distance={32}
+          distance={28}
           stagger={0.1}
           duration={0.8}
           threshold={0.04}
-          className="grid gap-12 lg:grid-cols-12"
+          className="grid gap-8 lg:grid-cols-12 lg:gap-12"
         >
           {/* Brand Story Snippet */}
           <div className="lg:col-span-5">
@@ -70,11 +70,6 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPincode }) => {
                 <li>
                   <a href="#catalog" className="transition-colors hover:text-[#EAD196]">
                     250g Gift Boxes
-                  </a>
-                </li>
-                <li>
-                  <a href="#custom-builder" className="transition-colors hover:text-[#EAD196]">
-                    Custom 250g Box Builder
                   </a>
                 </li>
                 <li>
@@ -136,7 +131,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPincode }) => {
           delay={0.12}
           duration={0.7}
           threshold={0.02}
-          className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-ivory/15 pt-7 text-xs text-ivory/70 sm:flex-row"
+          className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-ivory/15 pt-6 text-center text-xs text-ivory/70 sm:mt-12 sm:flex-row sm:pt-7 sm:text-left"
         >
           <p>
             &copy; {new Date().getFullYear()} Noora&apos;s Confectionery India. All rights reserved.
