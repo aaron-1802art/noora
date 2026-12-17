@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme {
+  --color-burgundy: #641F35;
+  --color-burgundy-deep: #4D1527;
+  --color-ivory: #F5EBDD;
+  --color-ivory-soft: #FAF4EB;
+  --color-cocoa: #38231F;
+  --color-emerald: #13462E;
+  --color-emerald-deep: #0E3422;
+  --color-gold: #C89D54;
+  --color-gold-bright: #DFB874;
+  --color-gold-deep: #A47B38;
+
+  --font-display: 'Bodoni Moda', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-arabic: 'Amiri', Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #124730;
+    color: var(--color-ivory);
+  }
+
+  body {
+    margin: 0;
+    overflow-x: clip;
+  }
+}
+
+/* Brushed Champagne Gold foil border & hairline treatment */
+.gold-hairline {
+  border-color: rgba(200, 157, 84, 0.35);
+}
+
+.gold-foil-gradient {
+  background: linear-gradient(135deg, #d7b26d 0%, #c89d54 48%, #b3863d 100%);
+}
+
+.gold-foil-text {
+  background: linear-gradient(135deg, #e7c88b 0%, #c89d54 55%, #b1833a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Tactile paper / linen texture overlay */
+.tactile-grain {
+  background-image: radial-gradient(rgba(245, 235, 221, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+@keyframes hero-levitate {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.animate-hero-levitate {
+  animation: hero-levitate 5.8s ease-in-out infinite;
+}
+
+@keyframes calm-breath {
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-calm-breath {
+  animation: calm-breath 5.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-levitate,
+  .animate-calm-breath {
+    animation: none;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0B2A1C;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(234, 209, 150, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #EAD196;
+}
